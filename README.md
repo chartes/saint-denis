@@ -5,6 +5,13 @@ Chartes médiévales de l'abbaye de Saint-Denis (VIIe-XIIIe siècle)
 
 Deux compilations éditées en parallèle : le **Cartulaire blanc** de l'abbaye (dernier quart du XIIIe siècle), édité chapitre par chapitre, et l'**Inventaire général** du chartrier (compilé de 1680 à 1728), en regestes jusqu'en 1302.
 
+> **24 novembre 2026 : ce dépôt n'est plus servi par DoTS.** Le Cartulaire blanc (depuis le 19 octobre), puis l'Inventaire
+> général et les pages du site sont passés dans la collection « Chartes médiévales de l'abbaye de Saint-Denis » de
+> [chartes/cartulaires](https://github.com/chartes/cartulaires) (branche `migration-xsl`, dossier
+> `data/saint-denis-cartulaire-blanc/`), avec la feuille `transform/cartulaires-inventaire.xsl`, copie de
+> `transform/saint-denis.xsl`. `data/` est vide ; restent ici la feuille, le schéma, les métadonnées et l'EAD reconstruit
+> de l'Inventaire (`ead/`). Le tableau ci-dessous décrit l'état d'avant le déménagement.
+
 ## Les 11 ressources (`data/`)
 
 | Fichier | Contenu | Unités | Origine |
