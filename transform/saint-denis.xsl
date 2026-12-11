@@ -6,39 +6,17 @@
   exclude-result-prefixes="tei">
   <!-- ==== 0. DÉCLARATIONS : imports, sortie, paramètres, variables, clés, fonctions ==== -->
 
-  <!-- Saint-Denis : surcharge de hteiml, reconstruite le 13/10/2026 en partant du rendu
-       hteiml nu.
-
-       Les actes du Cartulaire blanc reprennent le DOM du site historique (Pleade,
-       saint-denis.enc.sorbonne.fr) : h1.tei-doc-title, p.tei-docDate, div.tei-summary,
-       div.tei-tradition (p.tei-docs-orig / -cop / -edi, div.indiqué-ig), div.tei-comments,
-       div.tei-transcription, de sorte que la CSS de Pleade (theme/css/module-tei.css)
-       s'y applique.
-
-       Reprises telles quelles de la feuille précédente (rien n'est retiré) : appels et
-       corps des notes, apparat (leçon + appel, note en marge et en pied comme dans
-       dots-vue), renvois entre actes, vers l'Inventaire général, vers les pages du site,
-       vers le Du Cange, corrections de renvois faux (rueil, ully), images (folios,
-       illustrations), notices de l'Inventaire, index des auteurs d'actes, recherche.
-
-       Version 1.1 gardée : plusieurs tests comparent une chaîne à un nombre (mode de
-       compatibilité). -->
+  <!-- Saint-Denis : surcharge de hteiml qui reprend le DOM du site Pleade (h1.tei-doc-title, div.tei-tradition…),
+       pour que sa CSS (theme/css/module-tei.css) s'applique. -->
   <xsl:import href="../../renderers/hteiml/xsl/tei2html.xsl"/>
 
   <xsl:variable name="elec-base" select="'/elec'"/>
 
   <xsl:variable name="sd-fichiers" select="$elec-base"/>
 
-  <!-- 2026-10-19 : les sept chapitres du Cartulaire blanc sont servis par le projet cartulaires,
-       l'Inventaire général (ISD-vol1-3) et les pages du site par le projet saint-denis. Liens
-       relatifs à /elec/<projet>/document/<ressource>, justes depuis l'un et l'autre projet. -->
+  <!-- Liens relatifs à /elec/<projet>/document/<ressource>. -->
   <xsl:variable name="sd-vers-chapitres" select="'../../cartulaires/document/'"/>
-  <!-- 2026-11-24 : les pages du site (saint-denis-site) sont elles aussi passées dans les cartulaires : le projet
-       saint-denis est vide. -->
   <xsl:variable name="sd-vers-sd" select="'../../cartulaires/document/'"/>
-  <!-- 2026-11-24 : l'Inventaire général (ISD-vol1-3, avec son introduction, ses images et son index des auteurs)
-       quitte le projet saint-denis pour la collection « Chartes médiévales de l'abbaye de Saint-Denis » des
-       cartulaires, à côté du Cartulaire blanc. -->
   <xsl:variable name="sd-vers-isd" select="'../../cartulaires/document/'"/>
 
   <xsl:output indent="no"/>
