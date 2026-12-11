@@ -190,7 +190,7 @@
 
   <xsl:template match="tei:div[@type = 'notice']" priority="14">
     <article class="isd-notice" id="{@xml:id}" data-pdf="">
-      <!-- 2026-11-16 : outils de l'ancien site (comportements : blocs 5 et 6 de elec.customJs.js) : porte-documents,
+      <!-- Outils de l'ancien site (comportements : blocs 5 et 6 de elec.customJs.js) : porte-documents,
            PDF de la notice, PDF de la période et de toutes ses notices (« avec ses sous-unités ») -->
       <div class="elec-outils">
         <button type="button" class="elec-panier" data-panier-id="{@xml:id}" data-panier-titre="{normalize-space(tei:head[1])}">Ajouter au porte-documents</button>
@@ -203,7 +203,7 @@
     </article>
   </xsl:template>
 
-  <!-- 2026-11-16 : renvois de l'Inventaire d'une notice à une autre (ancien site : ead.html?c=ISD-vol1_notice139) -->
+  <!-- Renvois de l'Inventaire d'une notice à une autre (ancien site : ead.html?c=ISD-vol1_notice139) -->
   <xsl:template match="tei:ref[contains(@target, 'ead.html?')][contains(@target, 'c=ISD-vol')]" priority="17">
     <!-- ead.html?c=ISD-vol1_notice139 (même tome) ou ead.html?id=ISD-vol1&c=ISD-vol1_notice635 (autre tome) -->
     <xsl:variable name="id" select="substring-before(concat(substring-after(@target, 'c=ISD-vol'), '&amp;'), '&amp;')"/>
@@ -215,11 +215,8 @@
     <span class="date"><xsl:apply-templates/></span>
   </xsl:template>
 
-  <!-- 2026-11-16 : notes de l'Inventaire (TEI refait depuis l'EAD), rendues comme dans les cartulaires : appel en exposant,
-       corps au bas de la notice (section.footnotes, mise en forme par les blocs communs « apparat » et « notes » de la CSS) ;
-       notes de l'Inventaire manuscrit (lettres, comme sur l'ancien site) dans le bandeau p.apparatus, notes de l'éditeur
-       (chiffres) en aside.note. hteiml n'écrit pas le corps des notes d'un fragment, d'où ces modèles. Identifiant d'une
-       note : notice + -ms- ou -n- + rang (une même lettre peut revenir dans deux rubriques). -->
+  <!-- Notes de l'Inventaire : appel en exposant, corps au bas de la notice ; lettres dans p.apparatus, chiffres en aside.note.
+       Identifiant : notice + -ms- ou -n- + rang. -->
   <xsl:template match="tei:div[@type = 'notice']//tei:note[@type = ('inventaire', 'editeur')]" priority="20">
     <xsl:variable name="id"><xsl:call-template name="isd-note-id"/></xsl:variable>
     <a class="noteref{if (@type = 'inventaire') then ' app-ref' else ''}" href="#{$id}" id="{$id}_"><sup><xsl:value-of select="@n"/></sup></a>
@@ -315,9 +312,8 @@
     </dl>
   </xsl:template>
 
-  <!-- 2026-11-19 : termes d'une notice (types d'auteur d'acte, types de documents) = lien vers la recherche plein texte
-       du terme, entre guillemets (expression exacte), comme les listes de l'ancien site. Lien relatif : depuis
-       …/cartulaires/document/ISD-volN (2026-11-24), « ../search » mène à la page de recherche du projet (local et /elec/). -->
+  <!-- Termes d'une notice (types d'auteur d'acte, types de documents) : lien relatif vers la recherche plein texte du terme
+       (« ../search », expression exacte). -->
   <xsl:template match="tei:term[@type = ('auteur-acte', 'genreform')][normalize-space(.) != ''][ancestor::tei:div[@type = 'notice']]" priority="14">
     <a class="sd-recherche" href="../search?mode=fulltext&amp;q={encode-for-uri(concat('&quot;', normalize-space(.), '&quot;'))}"
        title="Rechercher « {normalize-space(.)} » dans les chartes de Saint-Denis">
@@ -325,7 +321,7 @@
     </a>
   </xsl:template>
 
-  <!-- 2026-11-12 (Maxime) : « URL de cette page » = adresse absolue du site public, pas un chemin relatif. -->
+  <!-- « URL de cette page » = adresse absolue du site public, pas un chemin relatif. -->
   <xsl:variable name="isd-site" select="'https://elec.chartes.psl.eu'"/>
 
   <xsl:template name="isd-permalien">
@@ -349,7 +345,7 @@
   </xsl:template>
 
   <xsl:template match="tei:div[@type = 'section']/tei:p[@rend = 'Numéros des notices']" priority="15"/>
-  <!-- 2026-11-16 : la « Note de l'éditeur » d'une période (label puis p[@rend='note-editeur']) est un paragraphe, pas un
+  <!-- La « Note de l'éditeur » d'une période (label puis p[@rend='note-editeur']) est un paragraphe, pas un
        champ : sans cela le modèle suivant affichait « note-editeur : » devant le texte (vu dans le PDF de la période). -->
   <xsl:template match="tei:div[@type = 'section']/tei:p[@rend = ('note-editeur', 'note-inventaire')]" priority="15">
     <p class="p noindent {@rend}"><xsl:apply-templates/></p>
@@ -424,11 +420,8 @@
 
 
 
-  <!-- 2026-11-02 : l'index des auteurs d'actes de l'Inventaire est une page à part entière (div
-       index sœur de « Édition électronique »), une page par initiale (list[@type='index'] = unité
-       citable `section` du refsDecl). Les initiales sont dans le sommaire de dots-vue, pas dans la
-       page : la page de l'index porte son chapeau puis les listes de chaque initiale (dots-vue ne charge pas un niveau section
-       imbriqué dans une section comme page à part : il le cherche dans la page parente). -->
+  <!-- Index des auteurs d'actes : une page, une liste par initiale (list[@type='index'], unité citable section) ;
+       les initiales sont au sommaire de dots-vue. -->
   <xsl:template match="tei:div[@type = 'index'][starts-with(@xml:id, 'sd-index-auteurs-')]"
                 priority="16">
     <section class="sd-index-auteurs" id="{@xml:id}">
@@ -508,8 +501,7 @@
 
 
 
-  <!-- 24/11 : page de l'Inventaire général (LL 1189-1191) dans la visionneuse des Archives nationales (image exacte) ;
-       remplace l'image de l'ancien site (voir.html?ns=inventairejpg_N, même numérisation). Nouvel onglet. -->
+  <!-- Page de l'Inventaire général (LL 1189-1191) dans la visionneuse des Archives nationales. Nouvel onglet. -->
   <xsl:template match="tei:ref[@type = 'archives-nationales'][starts-with(@target, 'https://')]" priority="17">
     <a class="lien-archives-nationales" href="{@target}" target="_blank" rel="noopener" title="Voir aux Archives nationales"><xsl:apply-templates/></a>
   </xsl:template>
@@ -617,14 +609,10 @@
 
   <xsl:template match="tei:ref[not(@type = 'note')][starts-with(@target, '#sd-')][not(key('id', substring-after(@target, '#')))]" priority="14">
     <xsl:variable name="id" select="substring-after(@target, '#')"/>
-    <!-- 2026-10-19 : les pages consacrées au Cartulaire blanc sont passées dans la ressource
-         cartulaire-blanc du projet cartulaires (une page = une partie) : page cible = la page dont
-         l'identifiant est le plus long préfixe de la cible. -->
-    <!-- 2026-11-12 (plan d'Olivier Canteaut) : ces pages sont réparties en quatre ressources : cartulaire-blanc
-         (introduction en tête, présentations, table des chapitres), cartulaire-blanc-actes (liste cumulative, dans
-         la sous-collection cartulaire-blanc-edition avec les chapitres), cartulaire-blanc-images (une page par tome),
-         cartulaire-blanc-index (recherche, choix d'indexation, index des auteurs). « Parcourir » (Édition électronique)
-         n'existe plus : renvoi à la sous-collection. -->
+    <!-- Pages du Cartulaire blanc (ressource cartulaire-blanc, une page = une partie) : page cible = la page
+         dont l'identifiant est le plus long préfixe de la cible. -->
+    <!-- Ressources cartulaire-blanc, cartulaire-blanc-actes, cartulaire-blanc-images et cartulaire-blanc-index ;
+         « Parcourir » renvoie à la sous-collection cartulaire-blanc-edition. -->
     <xsl:variable name="cb-pages" select="('sd-les-textes--cartulaire-blanc--introduction', 'sd-les-textes--cartulaire-blanc--presentation', 'sd-les-textes--cartulaire-blanc--parcourir', 'sd-les-textes--cartulaire-blanc--parcourir--table-des-chapitres', 'sd-les-textes--cartulaire-blanc--parcourir--table-des-actes', 'sd-recherche-cartulaire', 'sd-le-projet--aspects-scientifiques--auteurs-actes-principales-entrees', 'sd-les-images--images-cb', 'sd-les-images--images-cb--tome1', 'sd-les-images--images-cb--tome2', 'sd-scientifique-cartulaire', 'sd-index-auteurs-cartulaire')"/>
     <xsl:variable name="cb-page" select="if ($id = 'sd-cartulaire-blanc') then $cb-pages[1]
         else if (starts-with($id, 'sd-index-auteurs-cartulaire')) then $cb-pages[12]
@@ -634,9 +622,8 @@
         else if (starts-with($cb-page, 'sd-les-images--images-cb')) then 'cartulaire-blanc-images'
         else if ($cb-page = $cb-pages[position() = (6, 7, 12)]) then 'cartulaire-blanc-index'
         else 'cartulaire-blanc'"/>
-    <!-- 2026-11-24 : pages de l'Inventaire général, passées dans les cartulaires (sous-collection inventaire-general) :
-         inventaire-introduction (introduction en tête, présentation, édition électronique), inventaire-images,
-         inventaire-index (index des auteurs d'actes). Même règle que ci-dessus : page = plus long préfixe de la cible. -->
+    <!-- Pages de l'Inventaire général (inventaire-introduction, inventaire-images, inventaire-index) :
+         page = plus long préfixe de la cible. -->
     <xsl:variable name="ig-pages" select="('sd-les-textes--inventaire--introduction', 'sd-les-textes--inventaire--presentation', 'sd-les-textes--inventaire--parcourir', 'sd-les-images--images-ig', 'sd-index-auteurs-inventaire', 'sd-scientifique-inventaire', 'sd-informatique-inventaire')"/>
     <xsl:variable name="ig-page" select="if ($id = 'sd-inventaire-general') then $ig-pages[1]
         else if (starts-with($id, 'sd-index-auteurs-inventaire')) then $ig-pages[5]
